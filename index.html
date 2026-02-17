@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <input type="text" id="input" placeholder="enter...">
+    <button onclick="addtodo()">add todolist</button>
+    <ul id="list">list:</ul>
+    <script>
+        var todos=JSON.parse(localStorage.getItem("todos")) || [];
+        function savetodo()
+        {
+            localStorage.setItem("todos",JSON.stringify(todos));
+        }
+        function storetodo(){
+            var list=document.getElementById("list");
+            list.innerHTML="";
+            
+            todos.forEach((todo, i) => {
+                var li=document.createElement("li");
+                li.textContent=todo;
+
+                var del=document.createElement("button");
+                del.textContent="delete";
+                del.onclick= function() {
+                    todos.splice(i,1);
+                    savetodo();
+                    storetodo();
+
+                };
+                li.appendChild(del);
+                list.appendChild(li);
+                
+            });
+        }
+        function addtodo()
+        {
+            var list=document.getElementById("input");
+            var v=input.value.trim();
+        todos.push(v);
+        input.value="";
+        savetodo();
+        storetodo();
+        }
+        storetodo();
+        
+    </script>
+</body>
+</html>
